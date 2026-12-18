@@ -46,11 +46,15 @@ SELECT FIRSTNAME,LASTNAME FROM STUDENTS WHERE  CGPA BETWEEN 9.0 AND  9.5 -- BETW
 -- Q6. [Medium] The parent meeting for Maharashtra and Kerala families is on the same day.
 --     Show FirstName, LastName and State of students from these two states. Use IN.
 --     Table: Students
+SELECT FIRSTNAME , LASTNAME,STATE FROM STUDENTS WHERE STATE = 'MAHARASHTRA' OR STATE = 'KERALA'
+SELECT FIRSTNAME , LASTNAME,STATE FROM STUDENTS WHERE STATE IN('MAHARASHTRA','KERALA')
+
 
 
 -- Q7. [Medium] Show the students whose email ID contains the word nair.
 --     Show FirstName, LastName and Email.
 --     Table: Students
+SELECT FIRSTNAME , LASTNAME ,EMAIL FROM STUDENTS WHERE EMAIL LIKE '%NAIR%';
 
 
 -- Q8. [Complex] Students without a phone number can't get SMS alerts. Show FirstName, LastName and Phone
@@ -71,7 +75,7 @@ SELECT FIRSTNAME,FEESPAID AS FEESPERSEMESTER FROM STUDENTS WHERE FEESPAID >=1000
 --      Table: Students
 
 SELECT FIRSTNAME , LASTNAME FROM STUDENTS WHERE FIRSTNAME  LIKE 'S____%'  
-SELECT FIRSTNAME , LASTNAME FROM STUDENTS WHERE FIRSTNAME  LIKE '%'
+SELECT FIRSTNAME , LASTNAME FROM STUDENTS WHERE FIRSTNAME  LIKE '%s'
 SELECT FIRSTNAME , LASTNAME FROM STUDENTS WHERE FIRSTNAME  LIKE 'S______%'  -- (% MEANS MORE)
 
 /* ---------------------------------------------------------------------
@@ -80,31 +84,36 @@ SELECT FIRSTNAME , LASTNAME FROM STUDENTS WHERE FIRSTNAME  LIKE 'S______%'  -- (
 
 -- HW1. [Simple] Show all students from Hyderabad.
 --      Table: Students
-
+SELECT * FROM STUDENTS WHERE CITY = 'HYDERABAD'
 
 -- HW2. [Simple] Show the FirstName, LastName and Designation of every Associate Professor.
 --      Table: Teachers
-
+SELECT * FROM TEACHERS
+SELECT FIRSTNAME , LASTNAME  FROM TEACHERS WHERE DESIGNATION = 'Associate Professor'
 
 -- HW3. [Simple] Show the students admitted through the Management quota.
 --      Show FirstName, LastName and AdmissionType.
 --      Table: Students
-
+SELECT * FROM STUDENTS
+SELECT FIRSTNAME , LASTNAME , ADMISSIONTYPE FROM STUDENTS WHERE ADMISSIONTYPE = 'Management'
 
 -- HW4. [Simple] Show the departments established after 2010. Show DeptCode, DeptName and EstablishedYear.
 --      Table: Departments
-
+SELECT * FROM DEPARTMENTS
+SELECT DEPTCODE, DEPTNAME ,ESTABLISHEDYEAR FROM DEPARTMENTS WHERE ESTABLISHEDYEAR > 2010
 
 -- HW5. [Simple] Show the FirstName, LastName and City of teachers who live in Kochi.
 --      Table: Teachers
-
+SELECT FIRSTNAME , LASTNAME , CITY FROM TEACHERS WHERE CITY = 'KOCHI'
 
 -- HW6. [Medium] Show the students born before 1 June 2005. Show FirstName, LastName and DateOfBirth.
 --      Table: Students
-
+SELECT FIRSTNAME , LASTNAME , DATEOFBIRTH FROM STUDENTS WHERE DATEOFBIRTH < '2005-6-1'
 
 -- HW7. [Medium] Show the students whose CGPA is from 6 to 7 (both included). Show FirstName, LastName and CGPA.
 --      Table: Students
+SELECT FIRSTNAME , LASTNAME , CGPA FROM STUDENTS WHERE CGPA >= 6 AND CGPA <=7 
+-- WHERE CGPA BETWEEN 6 AND 7;
 
 
 -- HW8. [Medium] Show the teachers whose monthly salary is from 70,000 to 1,00,000 (both included).
