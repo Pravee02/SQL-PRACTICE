@@ -74,7 +74,7 @@ SELECT FIRSTNAME,FEESPAID AS FEESPERSEMESTER FROM STUDENTS WHERE FEESPAID >=1000
 --      (for example: Sneha, Suhas). Show FirstName and LastName.
 --      Table: Students
 
-SELECT FIRSTNAME , LASTNAME FROM STUDENTS WHERE FIRSTNAME  LIKE 'S____%'  
+SELECT FIRSTNAME , LASTNAME FROM STUDENTS WHERE FIRSTNAME  LIKE 'S____'  
 SELECT FIRSTNAME , LASTNAME FROM STUDENTS WHERE FIRSTNAME  LIKE '%s'
 SELECT FIRSTNAME , LASTNAME FROM STUDENTS WHERE FIRSTNAME  LIKE 'S______%'  -- (% MEANS MORE)
 
@@ -119,39 +119,59 @@ SELECT FIRSTNAME , LASTNAME , CGPA FROM STUDENTS WHERE CGPA >= 6 AND CGPA <=7
 -- HW8. [Medium] Show the teachers whose monthly salary is from 70,000 to 1,00,000 (both included).
 --      Show FirstName, Designation and Salary.
 --      Table: Teachers
+SELECT FIRSTNAME , DESIGNATION,SALARY FROM TEACHERS WHERE SALARY >= 70000 AND SALARY <= 100000
+SELECT FIRSTNAME , DESIGNATION,SALARY FROM TEACHERS WHERE SALARY BETWEEN 70000 AND  100000
 
 
 -- HW9. [Medium] The North Karnataka coordinator wants students from Hubballi, Belagavi or Mysuru.
 --      Show FirstName, LastName and City. Use IN.
 --      Table: Students
+SELECT FIRSTNAME LASTNAME ,CITY 
+FROM STUDENTS
+WHERE CITY IN('Hubballi', 'Belagavi', 'Mysuru')
 
 
 -- HW10. [Medium] Show the teachers who are the Principal or Visiting Faculty. Use IN.
 --       Show FirstName, LastName and Designation.
 --       Table: Teachers
+SELECT * FROM TEACHERS
+SELECT FIRSTNAME , LASTNAME , DESIGNATION 
+FROM TEACHERS 
+WHERE DESIGNATION IN('Principal' , 'Visiting Faculty')
 
 
 -- HW11. [Medium] Show the students whose last name starts with Sh (for example: Sharma, Shetty).
 --       Show FirstName and LastName.
 --       Table: Students
-
+SELECT FIRSTNAME , LASTNAME
+FROM  STUDENTS
+WHERE LASTNAME LIKE 'SH%'
 
 -- HW12. [Medium] Show the teachers whose first name ends with the letter a (for example: Meena, Divya).
 --       Table: Teachers
-
+SELECT * FROM TEACHERS 
+WHERE FIRSTNAME LIKE '%A'
 
 -- HW13. [Medium] Some new students haven't been given a mentor yet. Show their FirstName, LastName and MentorId.
 --       Table: Students
-
+SELECT * FROM STUDENTS
+SELECT FIRSTNAME , LASTNAME , MENTORID
+FROM STUDENTS 
+WHERE MENTORID IS NULL
 
 -- HW14. [Medium] Show the teachers who don't belong to any department. Show FirstName, Designation and DeptId.
 --       Table: Teachers
-
+SELECT FIRSTNAME , DESIGNATION , DEPTID 
+FROM TEACHERS
+WHERE DEPTID IS NULL
 
 -- HW15. [Medium] Show the students who are from outside Karnataka. Use <>.
 --       Show FirstName, LastName and State.
 --       Table: Students
-
+SELECT FIRSTNAME , LASTNAME ,STATE
+FROM STUDENTS 
+WHERE STATE <> 'KARNATAKA' 
+--WHERE STATE != 'KARNATAKA' 
 
 -- HW16. [Complex] Show the students who pay less than 5,000 a month (FeesPaid / 12).
 --       Show FirstName, FeesPaid and the monthly amount in a column called MonthlyFee.
@@ -160,17 +180,24 @@ SELECT FIRSTNAME , LASTNAME , CGPA FROM STUDENTS WHERE CGPA >= 6 AND CGPA <=7
 
 -- HW17. [Complex] Show the students whose first name has exactly 4 letters (for example: Riya, Isha).
 --       Table: Students
-
+SELECT * FROM STUDENTS
+WHERE FIRSTNAME LIKE '____'
 
 -- HW18. [Complex] HR wants to know which teachers would earn more than 2,00,000 a month after a 10% raise.
 --       Show FirstName, Salary and the new salary in a column called NewSalary.
 --       Table: Teachers
-
+SELECT FIRSTNAME , SALARY,SALARY * 1.10 AS NEWSALARY FROM TEACHERS  WHERE Salary * 1.10 > 200000;
 
 -- HW19. [Complex] Show the students who will graduate in 2027 (AdmissionYear + 4).
 --       Show FirstName, AdmissionYear and GraduationYear.
 --       Table: Students
+SELECT FIRSTNAME , ADMISSIONYEAR ,ADMISSIONYEAR+4 AS  GRADUATIONYEAR 
+FROM STUDENTS
+WHERE ADMISSIONYEAR = 2027 - 4
 
 
 -- HW20. [Complex] Show the students whose last name has a as the SECOND letter (for example: Patil, Nair).
 --       Table: Students
+SELECT * 
+FROM STUDENTS
+WHERE LASTNAME LIKE  '_A%'
