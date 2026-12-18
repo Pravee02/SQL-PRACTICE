@@ -9,7 +9,7 @@ SELECT DEPTCODE , DEPTNAME,  2026 - ESTABLISHEDYEAR  AS YEARSOLD FROM DEPARTMENT
 
 -- Q7. [Medium] The attendance register lists names as LastName, a comma, then FirstName
 --     (for example: Sharma, Rahul). Show every student's name this way in a column called RegisterName.
---     Table: Students
+--     Table: Students					   
 SELECT LASTNAME+', '+FIRSTNAME AS REGISTERNAME FROM STUDENTS
 
 
@@ -144,6 +144,7 @@ SELECT FIRSTNAME + ' '+ LASTNAME +' <'+EMAIL+'>' AS EMAILTO FROM TEACHERS
 SELECT FIRSTNAME,CGPA ,(CGPA - 0.75) * 10 AS Percentage FROM STUDENTS
 SELECT * FROM STUDENTS
 
+
 -- HW18. [Complex] Every teacher needs a staff code like T-101 (the text T- followed by the TeacherId).
 --       Show TeacherId, FirstName and the code in a column called StaffCode.
 --       Table: Teachers
@@ -154,6 +155,7 @@ SELECT TEACHERID,FIRSTNAME, CONCAT('T-',TEACHERID) AS STAFFCODE FROM TEACHERS
 --       Lakshmi Iyer joined on 2001-08-01
 --       Table: Teachers
 SELECT CONCAT(FIRSTNAME,+ ' '+LASTNAME,' JOINED ON ',JOININGDATE )  AS JOININGINFO FROM TEACHERS
+
 
 
 -- HW20. [Complex] Make a one-line summary for every student in a column called Summary, like:
